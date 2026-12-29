@@ -5,16 +5,17 @@ export const phone = { label: "+52 999 396 5989", href: "tel:+529993965989" };
 export const github = "https://github.com/Delacruz188";
 
 export const nav = [
+  ["verity", "Verity"],
   ["experience", "Experience"],
   ["work", "Work"],
-  ["ai", "AI projects"],
+  ["ai", "AI"],
   ["contact", "Contact"],
 ];
 
 export const questions = [
   ["What are you doing now?", "Technical lead at CBQA Solutions"],
   ["How long have you done this?", "5+ years of enterprise web apps"],
-  ["Do you build with AI?", "Yes, see Avenor and Context Hub"],
+  ["Do you build with AI?", "Yes. Start with Verity"],
   ["Which languages do you speak?", "Spanish, native. English, C1"],
 ];
 
@@ -32,7 +33,7 @@ export const roles = [
     name: "Software engineer",
     short: "Front end and AI",
     copy: "I build web products in React and TypeScript, with design patterns, tests and a clean path to production.",
-    where: ["CBQA website", "Accenture"],
+    where: ["Verity", "CBQA website", "Accenture"],
     uses: "React, TypeScript, Next.js, Tailwind CSS, AWS",
   },
   {
@@ -44,6 +45,36 @@ export const roles = [
     uses: "Architecture, Git, Scrum, AI-assisted workflows",
   },
 ];
+
+export const verity = {
+  pitch: "My flagship. A recruiting platform where AI interviews candidates and backs every score with their own words. A person always makes the decision.",
+  figures: [
+    [37, "features in the MVP"],
+    [328, "integration tests"],
+    [30, "browser scenarios"],
+    [140, "database migrations"],
+  ],
+  flow: [
+    ["Create the job", "AI drafts the opening, questions and rubric from a document or a chat. A person approves each part."],
+    ["Interview", "Questions adapt to each answer, and code exercises run right in the browser."],
+    ["Report", "Each score cites what the candidate actually said or wrote."],
+    ["Decide", "A person compares and chooses. The candidate gets feedback."],
+  ],
+  hood: [
+    ["Quotes the model can’t invent", "The model only picks evidence IDs, and the server checks every quote. No evidence, no score."],
+    ["Candidate code stays off the server", "It runs in an isolated iframe and Web Worker, with QuickJS for JavaScript and TypeScript, and Pyodide for Python."],
+    ["Every company in its own lane", "PostgreSQL row-level security, roles and an audit trail keep tenants apart."],
+    ["AI on a budget", "Each call reserves its cost before it runs, under a fixed spending cap."],
+  ],
+  notes: [
+    ["Front end", "Next.js 16, React 19, TypeScript, Tailwind CSS 4"],
+    ["Back end", "Fastify, Zod, Drizzle, PostgreSQL, Supabase, pg-boss"],
+    ["AI", "OpenAI with structured output, embeddings, OCR in an offline Docker container"],
+    ["Tests", "Vitest, Playwright and axe for accessibility"],
+    ["Method", "Spec-driven, built with AI coding agents. I own the product and approve its decisions"],
+    ["Stage", "Working MVP. It runs locally with synthetic data, not in production yet"],
+  ],
+};
 
 export const jobs = [
   {
@@ -136,6 +167,20 @@ export const avenorParts = [
   { side: "right", x: 0.602, y: 0.599, at: 61, name: "OCR and extraction", copy: "Reads PDFs, images and text, then fills the fields your template asks for." },
   { side: "left", x: 0.399, y: 0.732, at: 70, name: "Knowledge management", copy: "Folders, tags and metadata keep every collection in order." },
   { side: "right", x: 0.645, y: 0.893, at: 82, name: "Reporting", copy: "Structured reports, exported to PDF and Excel." },
+];
+
+// The render split into parts: [x0, y0, x1, y1] as fractions, and how far (in % of
+// the image) each part travels back to look assembled.
+export const robotParts = [
+  { box: [0.36, 0.43, 0.64, 0.54], x: 0, y: -3.0 },
+  { box: [0.36, 0.55, 0.64, 0.625], x: 0, y: -8.5 },
+  { box: [0.3, 0.63, 0.7, 0.845], x: 0, y: -11.7 },
+  { box: [0.3, 0.845, 0.7, 1], x: 0, y: -14.5 },
+  { box: [0.3, 0.206, 0.7, 0.276], x: 0, y: 11.7 },
+  { box: [0.367, 0.276, 0.633, 0.43], x: 0, y: 10.7 },
+  { box: [0, 0.28, 0.367, 0.625], x: 5, y: 10.5 },
+  { box: [0.633, 0.28, 1, 0.625], x: -5, y: 10.5 },
+  { box: [0.25, 0, 0.75, 0.206], x: 0, y: 15.0 },
 ];
 
 export const briefings = [

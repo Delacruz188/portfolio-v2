@@ -1,6 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import { calm, setupMotion } from "./motion";
 import {
-  avenorParts, background, briefings, dayJob, email, github, jobs, nav, phone, pipeline, projects, questions, roles,
+  avenorParts, background, briefings, dayJob, email, github, jobs, nav, phone, pipeline, projects, questions, robotParts, roles, verity,
 } from "./content";
 
 const Arrow = () => (
@@ -38,8 +41,15 @@ function FloatingNav() {
 function Ask() {
   const [i, setI] = useState(0);
   const [q, a] = questions[i];
+  const box = useRef(null);
+  const first = useRef(true);
+  useGSAP(() => {
+    if (first.current || calm()) return;
+    gsap.from(".answer", { y: 16, scale: 0.85, autoAlpha: 0, transformOrigin: "0 100%", duration: 0.55, ease: "back.out(2)" });
+    gsap.from("button > span:first-child", { y: 14, autoAlpha: 0, duration: 0.4 });
+  }, { scope: box, dependencies: [i], revertOnUpdate: true });
   return (
-    <div className="ask">
+    <div className="ask" ref={box}>
       <p className="answer" key={i} aria-live="polite">
         <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
           <circle cx="10" cy="10" r="10" fill="#467ed3" />
@@ -47,7 +57,7 @@ function Ask() {
         </svg>
         {a}
       </p>
-      <button type="button" onClick={() => setI((i + 1) % questions.length)}>
+      <button type="button" onClick={() => { first.current = false; setI((i + 1) % questions.length); }}>
         <span>{q}</span>
         <i><Arrow /></i>
         <span className="sr">Next question</span>
@@ -61,7 +71,7 @@ function Hero() {
     <header className="hero" id="top">
       <div className="frame">
         <div className="clip">
-          <img className="scene" src="/img/hero-room.webp" alt="" fetchPriority="high" />
+          <div className="room"><img className="scene" src="/img/hero-room.webp" alt="" fetchPriority="high" /></div>
         </div>
         <h1><span className="sr">Carlos De la Cruz, </span><span>Software</span> <span>engineer</span></h1>
         <div className="stand">
@@ -78,7 +88,7 @@ function Hero() {
       </div>
       <div className="lead">
         <p>Front end and AI. I build web products end to end, and I’ve led the teams that ship them.</p>
-        <a className="pill" href="#work">See my work</a>
+        <a className="pill" href="#verity">See my flagship project</a>
       </div>
     </header>
   );
@@ -88,8 +98,36 @@ function Roles() {
   const [on, setOn] = useState(1);
   const role = roles[on];
   const slot = (i) => ["center", "right", "left"][(i - on + 3) % 3];
+  const box = useRef(null);
+  const last = useRef(null);
+
+  // The chosen robot steps forward and the other two fall back.
+  useLayoutEffect(() => {
+    const cast = box.current.querySelector(".cast");
+    const place = (animate) => {
+      const phone = window.matchMedia("(max-width: 800px)").matches;
+      const gap = phone ? cast.offsetWidth * 0.31 : Math.min(cast.offsetWidth * 0.25, cast.offsetHeight * 0.46);
+      cast.querySelectorAll(".actor").forEach((el) => {
+        const side = { center: 0, right: 1, left: -1 }[el.dataset.slot];
+        const vars = { xPercent: -50, x: side * gap, scale: side ? (phone ? 0.6 : 0.76) : 1 };
+        if (animate) gsap.to(el, { ...vars, duration: 0.9, ease: "power3.inOut", overwrite: "auto" });
+        else gsap.set(el, vars);
+      });
+    };
+    const animate = last.current !== null && last.current !== on && !calm();
+    last.current = on;
+    place(animate);
+    if (animate) {
+      gsap.fromTo(box.current.querySelectorAll(".tag"), { autoAlpha: 0 }, { autoAlpha: 1, delay: 0.55, duration: 0.4, overwrite: true });
+      gsap.fromTo(box.current.querySelectorAll(".panel .wide > *, .panel p"), { y: 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: 0.05, duration: 0.5, overwrite: true });
+    }
+    const resize = () => place(false);
+    window.addEventListener("resize", resize);
+    return () => window.removeEventListener("resize", resize);
+  }, [on]);
+
   return (
-    <section className="roles" id="roles">
+    <section className="roles" id="roles" ref={box}>
       <h2>Engineer first</h2>
       <div className="cast">
         {roles.map((r, i) => (
@@ -151,11 +189,8 @@ function Experience() {
       pill.current.textContent = m >= now ? "Now" : `${MONTHS[m % 12]} ${Math.floor(m / 12)}`;
     };
     const measure = () => {
-      const top = el.getBoundingClientRect().top;
-      stops = [...el.querySelectorAll(".job")].map((j, i) => {
-        const r = j.querySelector(".when").getBoundingClientRect();
-        return [r.top + r.height / 2 - top, monthIndex(jobs[i].from)];
-      });
+      // offsetTop ignores transforms, so scroll animations don't skew the scale.
+      stops = [...el.querySelectorAll(".when")].map((w, i) => [w.offsetTop + w.offsetHeight / 2, monthIndex(jobs[i].from)]);
       stops.push([el.offsetHeight - 40, now]);
       const next = [];
       for (let k = 1; k < stops.length; k++) {
@@ -194,10 +229,46 @@ function Experience() {
                 {j.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
               </dl>
             </div>
-            <img src={`/img/${j.img}.webp`} width="1300" height="1500" alt={j.alt} loading="lazy" />
+            <figure><img src={`/img/${j.img}.webp`} width="1300" height="1500" alt={j.alt} loading="lazy" /></figure>
           </article>
         ))}
       </div>
+    </section>
+  );
+}
+
+function Verity() {
+  return (
+    <section className="verity" id="verity">
+      <div className="top">
+        <h2>Verity</h2>
+        <p className="pitch">{verity.pitch}</p>
+      </div>
+      <div className="stage">
+        <img src="/img/verity.webp" width="2400" height="1350" alt="A robot in a blue sweater picking one candidate card from a wall of eight" />
+        <p className="chip dark">
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+            <circle cx="10" cy="10" r="10" fill="#467ed3" />
+            <path d="M6 10.2l2.7 2.7L14 7.6" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          No evidence, no score
+        </p>
+        <p className="chip">The decision stays with a person</p>
+      </div>
+      <dl className="figures">
+        {verity.figures.map(([n, label]) => <div key={label}><dd className="count">{n}</dd><dt>{label}</dt></div>)}
+      </dl>
+      <div className="flow">
+        <span className="bar-line" aria-hidden="true" />
+        {verity.flow.map(([k, v]) => <article key={k}><h3>{k}</h3><p>{v}</p></article>)}
+      </div>
+      <h2 className="sub">What I’m proudest of inside</h2>
+      <ul className="hood">
+        {verity.hood.map(([k, v]) => <li key={k}><h3>{k}</h3><p>{v}</p></li>)}
+      </ul>
+      <dl className="notes">
+        {verity.notes.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
     </section>
   );
 }
@@ -245,13 +316,20 @@ function Avenor() {
             const [edge, bend] = p.side === "left" ? [250, 290] : [960, 920];
             return (
               <g key={p.name}>
-                <polyline points={`${edge},${ly} ${bend},${ly} ${x},${y}`} />
+                <polyline pathLength="1" points={`${edge},${ly} ${bend},${ly} ${x},${y}`} />
                 <circle cx={x} cy={y} r="5" />
               </g>
             );
           })}
         </svg>
-        <img src="/img/exploded.webp" width="1200" height="1840" alt="The robot taken apart: head, collar, sweater, memory core, scanner, drawers and base" loading="lazy" />
+        <div className="robot" role="img" aria-label="The robot taken apart: head, collar, sweater, memory core, scanner, drawers and base">
+          {robotParts.map(({ box: [x0, y0, x1, y1], x, y }) => (
+            <img
+              key={`${x0}-${y0}`} src="/img/exploded.webp" width="1200" height="1840" alt="" data-x={x} data-y={y}
+              style={{ clipPath: `inset(${y0 * 100}% ${(1 - x1) * 100}% ${(1 - y1) * 100}% ${x0 * 100}%)` }}
+            />
+          ))}
+        </div>
         <ul>
           {avenorParts.map((p) => (
             <li key={p.name} className={p.side} style={{ "--at": `${p.at}%` }}>
@@ -322,12 +400,15 @@ function Contact() {
 }
 
 export default function App() {
+  const root = useRef(null);
+  useGSAP(() => setupMotion(root.current), { scope: root });
   return (
-    <>
+    <div ref={root}>
       <FloatingNav />
       <Hero />
       <main>
         <Roles />
+        <Verity />
         <Experience />
         <Work />
         <section className="ai" id="ai">
@@ -340,6 +421,6 @@ export default function App() {
         </section>
       </main>
       <Contact />
-    </>
+    </div>
   );
 }

@@ -3,7 +3,7 @@
     pip install bpy pillow
     python art/robot.py <shot> <out_dir> [scale] [samples]
 
-Shots: hero, trio, payments, classroom, planning, exploded, roles, wave
+Shots: hero, trio, payments, classroom, planning, exploded, roles, wave, verity
 """
 import bpy, sys, math, json, random
 from mathutils import Vector, Matrix
@@ -713,3 +713,45 @@ elif shot == "wave":
     robot("navy", (1.35, 0, 0), math.radians(-8), "wave", (math.radians(-10), -.04))
     cam((0, -9, 1.95), (0, 0, 1.9), 60, 2400, 1200)
     render("wave")
+
+elif shot == "verity":
+    # the flagship: a wall of candidates, one lifted out into the light
+    world("#5b6f94", .3)
+    room_floor("#2b3444", .25)
+    box("wall", (18, .1, 9), (0, 1.8, 4.4), mat("deep", "#17335f", .8, 0, 0, 0, .08), None, 0)
+    area((-3.5, -5, 4.8), (.6, .6, 1.8), 2, 480, "#ffe8c8")
+    area((4.5, -3, 3.6), (1.5, 1, 2), 2, 170, "#cfe0ff")
+    area((-3.6, 1.3, 4), (-2, 0, 2), 1.2, 130, "#bcd2ff")
+    CARD = mat("card", "#e9edf4", .6)
+    TINT = [mat("tint" + str(i), c, .7) for i, c in enumerate(("#9db8e0", "#c9bca6", "#6f86ab", "#d8a48c"))]
+    LINE = mat("cardline", "#8b97aa", .8)
+    ACCENT = mat("accent", "#2f6fd6", .4, 0, .3, .5)
+
+    def candidate(x, y, z, finish, tint, lift=False):
+        e = empty("cand", (x, y, z))
+        box("card", (.98, .07, 1.24), (0, 0, 0), CARD, e, .05)
+        box("photo", (.82, .02, .74), (0, -.04, .17), tint, e, .03)
+        b = empty("bust", (0, -.1, -.03), e)
+        b.scale = (.46, .3, .46)
+        sh, kn = FINISH[finish]
+        head_parts(b, .16, mat("shell_" + sh, sh, .45, 0, .08, 0, .05), (random.uniform(-.25, .25), 0))
+        loft("collar", pillow(-.2, .1, .34, .28, 2, .06), knit("knit_" + kn, kn), b, 40)
+        for i, w in enumerate((.5, .74, .62)):
+            box("l", (w, .012, .032), ((w - .8) / 2, -.04, -.32 - i * .09), (ACCENT if lift else INK()) if i == 0 else LINE, e, 0)
+        if lift:
+            box("ring", (1.08, .05, 1.34), (0, .03, 0), ACCENT, e, .06)
+            limb("seal", (.4, -.03, .52), (.4, -.1, .52), .13, .13, ACCENT, e, r=.02)
+            box("t1", (.05, .02, .025), (.365, -.11, .5), PAPER(), e, 0, (0, math.radians(45), 0))
+            box("t2", (.11, .02, .025), (.418, -.11, .52), PAPER(), e, 0, (0, math.radians(-50), 0))
+        return e
+    fin = ["graphite", "stone", "fog", "clay", "stone", "clay", "graphite", "fog"]
+    for i in range(8):
+        c, r = i % 4, i // 4
+        if i == 4:
+            continue
+        candidate(-.25 + c * 1.16, 1.68, 3.02 - r * 1.42, fin[i], TINT[(i * 3 + r) % 4])
+    pick = candidate(-.2, .55, 1.72, "clay", TINT[0], True)
+    pick.rotation_euler = (math.radians(-4), 0, math.radians(-12))
+    robot("navy", (-1.9, -.1, 0), math.radians(40), "point", (math.radians(14), 0))
+    cam((.2, -9.8, 2.0), (.3, .4, 1.78), 50, 2400, 1350)
+    render("verity")
