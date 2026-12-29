@@ -42,7 +42,7 @@ function Ask() {
     <div className="ask">
       <p className="answer" key={i} aria-live="polite">
         <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
-          <circle cx="10" cy="10" r="10" fill="#3f9c70" />
+          <circle cx="10" cy="10" r="10" fill="#467ed3" />
           <path d="M6 10.2l2.7 2.7L14 7.6" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
         {a}
@@ -205,7 +205,7 @@ function Experience() {
 function Work() {
   return (
     <section className="work" id="work">
-      <h2>Six projects at CBQA</h2>
+      <h2>Five projects at CBQA</h2>
       <ul>
         {projects.map((p) => (
           <li key={p.name}>
@@ -309,7 +309,7 @@ function Contact() {
   return (
     <footer className="contact" id="contact">
       <div className="frame">
-        <img src="/img/wave.webp" alt="The robot in a green sweater, waving" loading="lazy" />
+        <img src="/img/wave.webp" alt="The robot in a blue sweater, waving" loading="lazy" />
         <div>
           <h2>Let’s talk</h2>
           <p>Tell me what you’re building, or what’s stuck.</p>

@@ -28,11 +28,11 @@ export const roles = [
     uses: "Discovery, workflows, mockups, estimates",
   },
   {
-    id: "moss",
+    id: "navy",
     name: "Software engineer",
     short: "Front end and AI",
     copy: "I build web products in React and TypeScript, with design patterns, tests and a clean path to production.",
-    where: ["CBQA website", "TB006", "Accenture"],
+    where: ["CBQA website", "Accenture"],
     uses: "React, TypeScript, Next.js, Tailwind CSS, AWS",
   },
   {
@@ -79,7 +79,7 @@ export const jobs = [
     copy: "I build and lead web products, from architecture to delivery, and step into analysis or product work when a project needs it.",
     facts: [
       ["Until", "Today"],
-      ["Projects", "Six, listed below"],
+      ["Projects", "Five, listed below"],
       ["Focus", "React, Next.js, RAG, OCR, semantic search"],
     ],
     img: "planning",
@@ -98,12 +98,6 @@ export const projects = [
     what: "The company’s corporate site, redesigned to be minimal and easy to maintain.",
     did: "Led the design and development, and still improve its scalability and security in production.",
     tech: "React, Next.js, Tailwind CSS, AWS Amplify, CloudFront, WAF",
-  },
-  {
-    name: "TB006",
-    what: "Platform connecting Alzheimer patients with certified doctors authorized to distribute treatment.",
-    did: "Built custom modules and more accessible interactions, and turned stakeholder meetings into technical requirements.",
-    tech: "WordPress, custom modules, accessibility",
   },
   {
     name: "IDP",

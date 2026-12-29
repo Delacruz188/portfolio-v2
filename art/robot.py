@@ -101,20 +101,20 @@ def knit(name, color):
     return m
 
 
-DARK = lambda: mat("dark", "#2b2f2f", .42, .5)
-STEEL = lambda: mat("steel", "#8d9291", .3, 1)
-GLASS = lambda: mat("glass", "#050706", .2)
+DARK = lambda: mat("dark", "#2c2e31", .42, .5)
+STEEL = lambda: mat("steel", "#8e9094", .3, 1)
+GLASS = lambda: mat("glass", "#050608", .2)
 EYES = lambda: mat("eyes", "#ffdfae", .4, 0, 0, 7)
 PAPER = lambda: mat("paper", "#f3f1ea", .85)
-INK = lambda: mat("ink", "#39423f", .8)
-GREEN = lambda: mat("green", "#1d6b48", .5)
+INK = lambda: mat("ink", "#3b3f46", .8)
+BLUE = lambda: mat("blue", "#1d509f", .5)
 
 FINISH = {
     "stone": ("#cbc3b6", "#c9bca6"),
-    "moss": ("#cbc3b6", "#17492f"),
-    "graphite": ("#4a4d4d", "#3a3d3d"),
+    "navy": ("#cbc3b6", "#183968"),
+    "graphite": ("#4b4c4e", "#3b3c3e"),
     "clay": ("#cbc3b6", "#a4583c"),
-    "fog": ("#b9c4c1", "#7f9690"),
+    "fog": ("#bcc0c8", "#848fa0"),
 }
 
 
@@ -311,7 +311,7 @@ def head_parts(p, z, shell, look=(0, 0), split=0):
         eye.visible_glossy = False
     for s in (-1, 1):
         ear = limb("ear", (s * .54, 0, .37), (s * .615, 0, .37), .15, .14, DARK(), h, r=.025)
-        limb("ear2", (s * .6, 0, .37), (s * .63, 0, .37), .085, .08, GREEN(), h, r=.01)
+        limb("ear2", (s * .6, 0, .37), (s * .63, 0, .37), .085, .08, BLUE(), h, r=.01)
         if split:
             for o in h.children:
                 if o.name.startswith("ear"):
@@ -332,7 +332,7 @@ def drawer(p, z, open_, shell, papers=False):
         box("floor", (.76, .7, .02), (0, -.1, -.15), DARK(), d, .005)
         if papers:
             for i in range(11):
-                m = GREEN() if i in (3, 7) else PAPER()
+                m = BLUE() if i in (3, 7) else PAPER()
                 box("sheet", (.68, .014, .33 + random.uniform(-.02, .03) + (.04 if i in (3, 7) else 0)), (random.uniform(-.015, .015), -.41 + i * .045, .03), m, d, .003, (random.uniform(-.07, .02), 0, random.uniform(-.01, .01)))
     return d
 
@@ -360,7 +360,7 @@ def cabinet(p, shell, z=0, opens=(0, 0, 0)):
     return c
 
 
-def robot(finish="moss", loc=(0, 0, 0), rot=0, pose="rest", look=(0, 0), opens=(0, 0, 0), sc=1):
+def robot(finish="navy", loc=(0, 0, 0), rot=0, pose="rest", look=(0, 0), opens=(0, 0, 0), sc=1):
     sh, kn = FINISH[finish]
     shell, wool = mat("shell_" + sh, sh, .45, 0, .08, 0, .05), knit("knit_" + kn, kn)
     p = empty("robot", loc)
@@ -369,7 +369,7 @@ def robot(finish="moss", loc=(0, 0, 0), rot=0, pose="rest", look=(0, 0), opens=(
     base(p, shell)
     cabinet(p, shell, 0, opens)
     loft("torso", body_profile(), wool, p, 72)
-    loft("collar", pillow(2.17, 2.33, .29, .265, 2, .055), knit("knit_collar", "#17492f" if finish != "moss" else "#cbbfa9"), p, 44)
+    loft("collar", pillow(2.17, 2.33, .29, .265, 2, .055), knit("knit_collar", "#183968" if finish != "navy" else "#cbbfa9"), p, 44)
     limb("neck", (0, 0, 2.25), (0, 0, 2.42), .17, .17, DARK(), p)
     head_parts(p, 2.38, shell, look)
     if pose == "rest":
@@ -398,7 +398,7 @@ def robot(finish="moss", loc=(0, 0, 0), rot=0, pose="rest", look=(0, 0), opens=(
 def stack(p, loc, n, w=.62):
     e = empty("stack", loc, p)
     for i in range(n):
-        m = GREEN() if i == 4 else PAPER()
+        m = BLUE() if i == 4 else PAPER()
         box("doc", (w, .44, .026), (random.uniform(-.015, .015), random.uniform(-.015, .015), .05 + i * .029), m, e, .006, (0, 0, random.uniform(-.05, .05)))
     lines(e, .05 + n * .029 - .012, flat=True)
     return e
@@ -410,7 +410,7 @@ def lines(e, d, flat):
         if flat:
             box("l", (w, .012, .002), ((w - .46) / 2, y, d), INK(), e, 0)
         else:
-            box("l", (w, .002, .014), ((w - .4) / 2, d, y + .04), INK() if i else GREEN(), e, 0)
+            box("l", (w, .002, .014), ((w - .4) / 2, d, y + .04), INK() if i else BLUE(), e, 0)
 
 
 def page(p, loc, rot):
@@ -476,7 +476,7 @@ def tree(o):
 
 
 def studio():
-    world("#dfe8e5", .55)
+    world("#e1e5eb", .55)
     area((-3.5, -4, 5), (0, 0, 1.5), 3, 330, "#fff8ee")
     area((4, -2.5, 3), (0, 0, 1.4), 2.5, 110, "#e6f2ff")
     area((1.5, 4, 4), (0, 0, 1.8), 2, 260)
@@ -484,16 +484,16 @@ def studio():
 
 def archive_wall(y=2.2, cols=13, rows=6, z0=0, ajar=.1):
     """The room: a wall of the same drawers the robot is built from."""
-    green = mat("wall", "#24503d", .75, 0, 0, 0, .04)
+    blue = mat("wall", "#284269", .75, 0, 0, 0, .04)
     W, H = .98, .66
-    box("back", (cols * W + 4, .1, 7), (0, y + .5, 3.4), mat("gap", "#12241c", .8), None, 0)
+    box("back", (cols * W + 4, .1, 7), (0, y + .5, 3.4), mat("gap", "#141e2e", .8), None, 0)
     for r in range(rows):
         for c in range(cols):
             x = (c - (cols - 1) / 2) * W
             z = z0 + .42 + r * H
             o = random.random() < ajar and abs(x) > 1.2
             d = random.uniform(.12, .3) if o else random.uniform(0, .008)
-            box("dr", (W - .035, .5, H - .035), (x, y + .25 - d, z), green, None, .02)
+            box("dr", (W - .035, .5, H - .035), (x, y + .25 - d, z), blue, None, .02)
             box("pl", (.26, .05, .03), (x, y - .02 - d, z - .13), STEEL(), None, .013)
             box("cd", (.22, .012, .1), (x, y - .006 - d, z + .08), PAPER(), None, .004)
             if o:
@@ -501,7 +501,7 @@ def archive_wall(y=2.2, cols=13, rows=6, z0=0, ajar=.1):
                     box("sh", (.72, .012, .5), (x + random.uniform(-.03, .03), y + .02 - d + .06 * i, z + .1 + random.uniform(-.02, .05)), PAPER(), None, .003)
 
 
-def room_floor(color="#8d9690", rough=.22):
+def room_floor(color="#8f9399", rough=.22):
     box("ground", (30, 24, .1), (0, -4, -.05), mat("ground", color, rough, 0, 0, 0, .02), None, 0)
 
 
@@ -519,7 +519,7 @@ def window_light(power=5):
 
 # ---------- shots ----------
 if shot == "hero":
-    world("#cfe0da", .3)
+    world("#d3dbe7", .3)
     archive_wall(rows=8, cols=15)
     room_floor()
     window_light(6.5)
@@ -537,7 +537,7 @@ if shot == "hero":
 elif shot == "trio":
     studio()
     cam((0, -11, 1.75), (0, 0, 1.56), 118, 1000, 1700)
-    for f, lk in (("stone", -.12), ("moss", 0), ("graphite", .12)):
+    for f, lk in (("stone", -.12), ("navy", 0), ("graphite", .12)):
         p = robot(f, look=(lk, 0))
         render("trio-" + f, True)
         for o in tree(p):
@@ -546,7 +546,7 @@ elif shot == "trio":
 elif shot == "roles":
     studio()
     cam((-1.2, -8.6, 2.2), (0, -.1, 2.12), 145, 1000, 1000)
-    for f, name in (("moss", "frontend"), ("graphite", "backend"), ("clay", "qa"), ("fog", "product")):
+    for f, name in (("navy", "frontend"), ("graphite", "backend"), ("clay", "qa"), ("fog", "product")):
         p = robot(f, pose="page", look=(0, .2))
         render("role-" + name, True)
         for o in tree(p):
@@ -566,7 +566,7 @@ elif shot == "exploded":
     t = empty("scanner", (0, 0, 1.46), p)
     loft("bed", pillow(0, .1, .46, .4, 5, .035), DARK(), t)
     box("glass", (.7, .55, .012), (0, -.02, .104), GLASS(), t, .01)
-    box("beam", (.66, .03, .012), (0, -.12, .112), mat("beam", "#8ff0c0", .4, 0, 0, 6), t, .004)
+    box("beam", (.66, .03, .012), (0, -.12, .112), mat("beam", "#9ed2ff", .4, 0, 0, 6), t, .004)
     pg = empty("pg", (0, -.02, .26), t)
     box("sheet", (.56, .46, .01), (0, 0, 0), PAPER(), pg, .003)
     lines(pg, .007, True)
@@ -578,7 +578,7 @@ elif shot == "exploded":
             limb("post", (x, y, 0), (x, y, .5), .02, .02, STEEL(), k)
     for z in (0, .5):
         box("plate", (.72, .56, .035), (0, 0, z), DARK(), k, .015)
-    cell = mat("cell", "#49b583", .35, 0, .5, .25)
+    cell = mat("cell", "#5192f5", .35, 0, .5, .25)
     for i in range(5):
         for j in range(3):
             for q in range(3):
@@ -588,7 +588,7 @@ elif shot == "exploded":
     o = loft("torso", body_profile(), wool, p, 72)
     o.location.z = 1.3
     A["torso"] = (.47, -.1, 3.12)
-    o = loft("collar", pillow(0, .16, .29, .265, 2, .055), knit("knit_collar", "#17492f"), p, 44)
+    o = loft("collar", pillow(0, .16, .29, .265, 2, .055), knit("knit_collar", "#183968"), p, 44)
     o.location.z = 3.68
     A["collar"] = (-.27, -.1, 3.76)
     limb("neck", (0, 0, 3.92), (0, 0, 4.04), .17, .17, DARK(), p)
@@ -613,25 +613,25 @@ elif shot == "exploded":
 
 elif shot == "payments":
     # a wall-sized settings panel; the robot slots a payment card into place
-    world("#dbe5e1", .5)
-    room_floor("#a9b0aa", .35)
-    box("wall", (14, .1, 8), (0, 1.5, 4), mat("plaster", "#c4ccc7", .9, 0, 0, 0, .1), None, 0)
+    world("#dde2e9", .5)
+    room_floor("#aaaeb2", .35)
+    box("wall", (14, .1, 8), (0, 1.5, 4), mat("plaster", "#c6c9cf", .9, 0, 0, 0, .1), None, 0)
     window_light(3.2)
     area((-4, -5, 4.5), (0, 0, 1.6), 3, 260, "#fff4e4")
-    P = mat("panel", "#e9ece8", .5)
+    P = mat("panel", "#e9ebed", .5)
     box("panel", (3.3, .12, 3.1), (1.25, 1.3, 2.0), P, None, .05)
-    rows = [("#1d6b48", 2.95), ("#2b2f2f", 2.05)]
+    rows = [("#1d509f", 2.95), ("#2c2e31", 2.05)]
     for c, z in rows:
         box("cc", (1.25, .07, .78), (.55, 1.2, z), mat("cc" + c, c, .4, 0, .4), None, .03)
         box("chip", (.16, .02, .12), (.13, 1.16, z + .08), mat("gold", "#cba35c", .3, 1), None, .01)
         box("num", (.7, .01, .035), (.42, 1.162, z - .18), PAPER(), None, 0)
-    box("slot", (1.25, .03, .78), (.55, 1.235, 1.15), mat("slot", "#c9d0cb", .8), None, .03)
+    box("slot", (1.25, .03, .78), (.55, 1.235, 1.15), mat("slot", "#caced2", .8), None, .03)
     for i in range(4):
         z = 3.1 - i * .55
         box("t", (.62, .01, .04), (1.75, 1.235, z + .05), INK(), None, 0)
-        box("t", (.4, .01, .03), (1.64, 1.235, z - .06), mat("ink2", "#8f9995", .8), None, 0)
+        box("t", (.4, .01, .03), (1.64, 1.235, z - .06), mat("ink2", "#91969d", .8), None, 0)
         on = i != 2
-        limb("sw", (2.35, 1.22, z), (2.62, 1.22, z), .1, .1, GREEN() if on else mat("off", "#9aa39f", .6), None, r=.098)
+        limb("sw", (2.35, 1.22, z), (2.62, 1.22, z), .1, .1, BLUE() if on else mat("off", "#9ca0a6", .6), None, r=.098)
         x = 2.6 if on else 2.37
         ball("kn", (x, 1.14, z), .085, PAPER(), None)
     p = robot("stone", (-.72, .1, 0), math.radians(52), "point", (math.radians(35), 0))
@@ -642,15 +642,15 @@ elif shot == "payments":
     render("payments")
 
 elif shot == "classroom":
-    world("#cfd9d6", .32)
+    world("#d2d6dd", .32)
     room_floor("#7d7466", .4)
-    box("wall", (14, .1, 8), (0, 1.8, 4), mat("plaster", "#9fa9a3", .9, 0, 0, 0, .1), None, 0)
+    box("wall", (14, .1, 8), (0, 1.8, 4), mat("plaster", "#a1a6ad", .9, 0, 0, 0, .1), None, 0)
     area((-4, -4, 4.5), (0, 0, 1.8), 2.5, 330, "#ffe9cc")
     area((4, -2, 3.5), (0, 1, 1.8), 2, 90, "#d5e6ff")
-    board = mat("board", "#1c3a2d", .85, 0, 0, 0, .12)
+    board = mat("board", "#1f304b", .85, 0, 0, 0, .12)
     box("frame", (4.3, .1, 2.35), (.55, 1.72, 2.45), mat("wood", "#9a7650", .55), None, .03)
     box("board", (4.1, .06, 2.15), (.55, 1.66, 2.45), board, None, .01)
-    CH = mat("chalk", "#e8ebe4", 1)
+    CH = mat("chalk", "#e7eae9", 1)
     def seg(a, b, w=.018):
         a, b = Vector((a[0], 1.62, a[1])), Vector((b[0], 1.62, b[1]))
         limb("ch", a, b, w, w, CH, None, r=w * .9)
@@ -669,20 +669,20 @@ elif shot == "classroom":
     seg((.98, 3.15), (1.5, 3.15), .014)
     for i, w in enumerate((.7, .5, .85, .6)):
         seg((-1.2 + (i % 3) * .12, 3.2 - i * .2), (-1.2 + (i % 3) * .12 + w, 3.2 - i * .2), .014)
-    robot("moss", (-.62, .55, 0), math.radians(22), "point", (math.radians(-22), .04))
+    robot("navy", (-.62, .55, 0), math.radians(22), "point", (math.radians(-22), .04))
     for i, (x, f) in enumerate(((-.95, "graphite"), (.35, "stone"), (1.6, "clay"))):
         robot(f, (x, -2.6 - (i % 2) * .25, -.32), math.pi + random.uniform(-.12, .12), "rest", (random.uniform(-.1, .1), 0), sc=.52)
     cam((.25, -8.6, 2.35), (.3, .4, 1.72), 54, 1300, 1500, 4, (-.6, .5, 2))
     render("classroom")
 
 elif shot == "planning":
-    world("#6d8088", .22)
-    room_floor("#3d4542", .3)
+    world("#707b90", .22)
+    room_floor("#3f4248", .3)
     archive_wall(2.6, 11, 8, ajar=.06)
     area((0, -.6, 4.3), (0, -.4, 1), .9, 260, "#ffd9a0")
     area((-4.5, -4, 3.5), (0, 0, 1.5), 2.5, 130, "#cfe2ff")
     area((3.5, 1.5, 4), (0, 0, 1.8), 1.5, 90, "#cfe2ff")
-    limb("shade", (0, -.6, 3.95), (0, -.6, 3.65), .12, .5, mat("lamp", "#17492f", .4, 0, .3), None, r=.02)
+    limb("shade", (0, -.6, 3.95), (0, -.6, 3.65), .12, .5, mat("lamp", "#183968", .4, 0, .3), None, r=.02)
     limb("cord", (0, -.6, 3.9), (0, -.6, 6), .012, .012, DARK(), None)
     box("top", (3.2, 1.35, .08), (0, -.95, 1.28), mat("oak", "#b08d62", .5, 0, .1), None, .03)
     for x in (-1.4, 1.4):
@@ -693,23 +693,23 @@ elif shot == "planning":
         e = empty("wf", (x, y, 1.325), None)
         e.rotation_euler.z = r
         box("sh", (w, .62, .006), (0, 0, 0), PAPER(), e, 0)
-        box("a", (w * .86, .09, .003), (0, .22, .005), GREEN(), e, 0)
+        box("a", (w * .86, .09, .003), (0, .22, .005), BLUE(), e, 0)
         for i in range(3):
-            box("b", (w * .25, .2, .003), ((i - 1) * w * .3, .03, .005), mat("grey", "#a9b2ad", .8), e, 0)
+            box("b", (w * .25, .2, .003), ((i - 1) * w * .3, .03, .005), mat("grey", "#abafb5", .8), e, 0)
         for i in range(3):
             box("c", (w * (.8 - i * .15), .018, .003), (-w * .03 - i * w * .07, -.14 - i * .05, .005), INK(), e, 0)
-    robot("moss", (0, .25, 0), 0, "table", (0, .2))
+    robot("navy", (0, .25, 0), 0, "table", (0, .2))
     robot("stone", (-1.5, .2, 0), math.radians(28), "table", (math.radians(8), .18), sc=.92)
     robot("graphite", (1.5, .2, 0), math.radians(-28), "table", (math.radians(-8), .18), sc=.92)
     cam((.0, -8.2, 2.9), (0, 0, 1.75), 50, 1300, 1500)
     render("planning")
 
 elif shot == "wave":
-    world("#6d8088", .25)
+    world("#707b90", .25)
     archive_wall(rows=8, cols=17, ajar=.05)
-    room_floor("#4d5753", .22)
+    room_floor("#4f545b", .22)
     area((-4, -5, 4.5), (0, 0, 1.8), 2.5, 420, "#ffe6c4")
     area((3.5, 1.2, 4), (0, 0, 2), 1.5, 160, "#cfe2ff")
-    robot("moss", (1.35, 0, 0), math.radians(-8), "wave", (math.radians(-10), -.04))
+    robot("navy", (1.35, 0, 0), math.radians(-8), "wave", (math.radians(-10), -.04))
     cam((0, -9, 1.95), (0, 0, 1.9), 60, 2400, 1200)
     render("wave")
