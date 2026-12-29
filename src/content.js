@@ -47,7 +47,7 @@ export const roles = [
 ];
 
 export const verity = {
-  pitch: "My flagship. A recruiting platform where AI interviews candidates and backs every score with their own words. A person always makes the decision.",
+  pitch: "My flagship. A recruiting platform where AI interviews candidates and backs every score with their own words. A person always decides. Today it’s a working MVP, running locally on synthetic data.",
   figures: [
     [37, "features in the MVP"],
     [328, "integration tests"],
@@ -72,7 +72,7 @@ export const verity = {
     ["AI", "OpenAI with structured output, embeddings, OCR in an offline Docker container"],
     ["Tests", "Vitest, Playwright and axe for accessibility"],
     ["Method", "Spec-driven, built with AI coding agents. I own the product and approve its decisions"],
-    ["Stage", "Working MVP. It runs locally with synthetic data, not in production yet"],
+    ["Stage", "Not in production yet. Hosting, legal review and external security testing come next"],
   ],
 };
 
